@@ -1,0 +1,400 @@
+/* Blood Trigger: black and red carry everything, white marks where to look */
+.bt {
+  --black: #000;
+  --red: #f20000;
+  --white: #fff;
+  --gutter: clamp(20px, 5vw, 80px);
+  background: var(--black);
+  color: var(--white);
+  font-family: "Pirata One", "Old English Text MT", serif;
+  font-size: 26px;
+  line-height: 1.25;
+  overflow-x: clip;
+}
+.bt *, .bt *::before, .bt *::after { box-sizing: border-box; }
+:where(.bt) :where(h1, h2, h3, p, ul) { margin: 0; padding: 0; font-weight: 400; }
+:where(.bt) :where(ul) { list-style: none; }
+:where(.bt) :where(img) { display: block; }
+:where(.bt) a { color: inherit; }
+.bt :focus-visible { outline: 4px solid var(--white); outline-offset: 4px; }
+
+/* ---------- tabs ---------- */
+.bt-tabs { display: flex; gap: 36px; }
+.bt-tabs a { position: relative; padding: 8px 2px 10px; font-size: 38px; line-height: 1; text-decoration: none; }
+.bt-tabs a::after {
+  content: ""; position: absolute; left: -6px; right: -10px; bottom: 0; height: 9px; background: var(--red);
+  clip-path: polygon(0 45%, 38% 18%, 100% 0, 88% 52%, 97% 60%, 40% 78%, 4% 100%);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .16s ease-out;
+}
+.bt-tabs a:hover::after, .bt-tabs a[aria-current="page"]::after { transform: none; }
+/* the selected tab and the tab you point at, the same on both pages: its underline is struck in (13 drawings), then it lets go of a small drop now and then (48 that repeat), 24 a second. Grain flickers over it */
+:is(.bt-land .bt-tabs a[aria-current="page"], .bt:has(.ca-hud) .bt-top .bt-tabs a)::after { left: -8px; right: auto; bottom: auto; top: 44px; width: 150px; height: 64.7px; clip-path: none; transform: none; transition: none; background: var(--drip, none) 0 20% / 100% 6100% no-repeat; animation: bt-line-in .5s steps(12) both, bt-line-drip 2s steps(48) .5s infinite; pointer-events: none; }
+:is(.bt-land .bt-tabs a[aria-current="page"], .bt:has(.ca-hud) .bt-top .bt-tabs a)::before { content: ""; position: absolute; z-index: 1; left: -8px; top: 47px; width: 150px; height: 15px; background: var(--grain, none) 0 0 / 128px; animation: bt-grain .6667s step-end infinite; pointer-events: none; }
+.bt:has(.ca-hud) .bt-top .bt-tabs a:not([aria-current], :hover, :focus-visible)::before, .bt:has(.ca-hud) .bt-top .bt-tabs a:not([aria-current], :hover, :focus-visible)::after { visibility: hidden; animation: none; }
+@keyframes bt-line-in { from { background-position: 0 0; } to { background-position: 0 20%; } }
+@keyframes bt-line-drip { from { background-position: 0 21.666667%; } to { background-position: 0 101.666667%; } }
+.bt-tabs a:not([aria-current]):hover::after { background: var(--grain, none) 0 0 / 128px, linear-gradient(var(--red), var(--red)); animation: bt-grain .6667s step-end infinite; }
+
+/* landing page: the Credits tab is a call to action. It is painted with the same brush-into-blood stroke as the crew names
+   (19 drawings), then keeps bleeding off the tip (36 drawings that repeat). All at 24 drawings a second, in one strip of 55.
+   A tile of black grain flickers over the paint, 12 changes a second, like old film */
+.bt-land .bt-tabs a:not([aria-current]) { isolation: isolate; margin-left: 24px; padding: 8px 6px 10px 2px; }
+.bt-land .bt-tabs a:not([aria-current])::after { z-index: -1; left: -.5em; right: auto; top: 50%; bottom: auto; width: 4.4em; height: 1.72em; margin-top: -.9em; clip-path: none; transform: none; background: var(--grain, none) 0 0 / 128px; animation: bt-grain .6667s step-end infinite; pointer-events: none; transition: transform .14s ease-out; transform-origin: 30% 50%; }
+.bt-land .bt-tabs a:not([aria-current])::before { content: ""; position: absolute; z-index: -1; left: -.6em; top: 50%; width: 5.75em; height: 2.5em; margin-top: -1.36em; background: var(--flow, none) 0 33.333333% / 100% 5500% no-repeat; animation: bt-strike .75s steps(18) both, bt-bleed 1.5s steps(36) .75s infinite; pointer-events: none; transition: transform .14s ease-out; transform-origin: 30% 50%; }
+.bt-land .bt-tabs a:not([aria-current]):is(:hover, :focus-visible)::before, .bt-land .bt-tabs a:not([aria-current]):is(:hover, :focus-visible)::after { transform: scale(1.09); }
+@keyframes bt-strike { from { background-position: 0 0; } to { background-position: 0 33.333333%; } }
+@keyframes bt-grain { 0% { background-position: 0 0, 50% 50%; } 12.5% { background-position: 47px 83px, 50% 50%; } 25% { background-position: 101px 29px, 50% 50%; } 37.5% { background-position: 19px 61px, 50% 50%; } 50% { background-position: 73px 111px, 50% 50%; } 62.5% { background-position: 118px 7px, 50% 50%; } 75% { background-position: 35px 97px, 50% 50%; } 87.5% { background-position: 89px 43px, 50% 50%; } }
+@keyframes bt-bleed { from { background-position: 0 35.185185%; } to { background-position: 0 101.851852%; } }
+
+/* ---------- landing ---------- */
+.bt-land { position: relative; min-height: 100vh; min-height: 100svh; display: flex; overflow: hidden; isolation: isolate; }
+.bt-land-art { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; }
+.bt-slab { position: absolute; z-index: -1; left: 0; top: 0; width: 57%; height: 100%; }
+.bt-edge { display: none; }
+.bt-land-copy { width: 47%; min-width: 0; padding: 26px 0 40px var(--gutter); display: flex; flex-direction: column; }
+.bt-pitch { margin: auto 0; padding-top: 24px; }
+.bt-logo { width: min(100%, 410px); height: auto; margin-left: -10px; }
+.bt-pitch > .bt-synopsis { max-width: 560px; margin-top: 18px; font: 600 clamp(24px, 1.75vw, 30px)/1.3 "Sofia Sans Condensed", "Arial Narrow", Arial, sans-serif; }
+.bt-land h2 { margin-top: 30px; font-size: clamp(42px, 4.2vw, 76px); line-height: .94; text-wrap: balance; }
+.bt-pitch > p { max-width: 560px; margin-top: 12px; font-size: 28px; text-wrap: pretty; }
+
+/* ---------- form ---------- */
+.bt-form { margin-top: 26px; max-width: 560px; }
+.bt-form label { display: block; margin-bottom: 6px; font-size: 28px; }
+.bt-row { display: flex; }
+.bt-row input {
+  flex: 1 1 auto; min-width: 0; height: 70px; padding: 0 18px; border: 0; border-radius: 0;
+  background: var(--white); color: var(--black); font: 400 30px/1 "Pirata One", "Old English Text MT", serif; letter-spacing: .02em;
+}
+.bt-row input::placeholder { color: #6b6b6b; opacity: 1; }
+.bt-row input:focus-visible { outline: 5px solid var(--red); outline-offset: 0; }
+.bt-row button {
+  flex: none; height: 70px; padding: 0 28px; border: 0; border-radius: 0; cursor: pointer;
+  background: var(--red); color: var(--black); font: 400 34px/1 "Pirata One", "Old English Text MT", serif;
+}
+.bt-row button:hover { background: #b80000; color: var(--white); }
+.bt-row button:focus-visible { outline-offset: -9px; outline-color: var(--black); }
+.bt-row button:disabled { background: #8c0000; color: var(--white); cursor: progress; }
+.bt-status { min-height: 34px; margin-top: 12px; font-size: 27px; }
+.bt-status[data-state="error"]::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 10px; background: var(--red); transform: rotate(45deg) scale(.8); }
+.bt-small { font-size: 23px; color: #c9c9c9; }
+.bt-trap { position: absolute; left: -9999px; }
+
+/* ---------- credits: lead ---------- */
+.bt-top { display: flex; align-items: center; justify-content: space-between; padding: 26px var(--gutter) 0; }
+/* the waitlist's navbar: tabs alone on wide screens; on narrow ones it is laid out like the credits page's */
+.bt-land .bt-top { padding: 0; }
+.bt-land .bt-top img { display: none; }
+.bt-top img { position: relative; z-index: 1; width: 150px; height: auto; }
+.bt-lead { padding: 34px var(--gutter) 0; text-align: center; }
+.bt-lead h1 { font-size: 22.6vw; line-height: .86; color: var(--red); white-space: nowrap; margin-inline: calc(var(--gutter) * -.6); }
+.bt-lead p { max-width: 48ch; margin: 22px auto 0; font-size: clamp(30px, 3.5vw, 52px); line-height: 1.08; text-wrap: balance; }
+.bt-links { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.bt-lead .bt-links { justify-content: center; margin-top: 12px; }
+.bt-links a {
+  display: inline-flex; align-items: center; min-height: 44px; letter-spacing: .01em; overflow-wrap: anywhere;
+  text-decoration-line: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 6px;
+}
+.bt-links a:hover { background: var(--white); color: var(--black); }
+
+/* ---------- credits: crew, set like film credits on one centre line ---------- */
+.bt-crew { padding: 104px var(--gutter) 120px; }
+.bt-crew li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; align-items: baseline; }
+.bt-crew li + li { margin-top: 26px; }
+.bt-crew p { font-size: clamp(27px, 2.4vw, 34px); line-height: 1.1; color: var(--red); text-align: right; text-wrap: balance; }
+.bt-crew h2 { font-size: clamp(42px, 4.6vw, 70px); line-height: .95; }
+
+/* ---------- credits: voice cast ---------- */
+.bt-cast h2 { padding: 0 var(--gutter); font-size: clamp(72px, 11vw, 170px); line-height: .8; text-align: center; }
+.bt-roster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 44px; }
+.bt-stage { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--g, #000); }
+.bt-stage > img { position: absolute; left: 50%; bottom: 0; width: var(--w, 140%); max-width: none; height: auto; transform: translateX(var(--x, -50%)); }
+.bt-stage > img.bt-fill { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--p, 50%) 0; transform: none; }
+.bt-name { height: 128px; padding: 22px 7% 0; display: flex; align-items: center; justify-content: center; }
+.bt-name img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.bt-who { padding: 22px 16px 0; text-align: center; }
+.bt-who h3 { font-size: clamp(38px, 3.3vw, 52px); line-height: 1; }
+.bt-who p { margin-top: 6px; font-size: 28px; color: var(--red); }
+.bt-who .bt-links { flex-direction: column; align-items: center; margin-top: 4px; }
+.bt-end { height: 96px; }
+
+/* ---------- laptop screens: everything fits without scrolling ---------- */
+@media (min-width: 901px) and (max-height: 1000px) {
+  .bt-land-copy { padding-bottom: 18px; }
+  .bt-pitch { padding-top: 14px; }
+  .bt-logo { width: min(100%, 370px); }
+  .bt-land h2 { margin-top: 22px; font-size: clamp(42px, 4vw, 62px); }
+  .bt-form { margin-top: 16px; }
+}
+/* ---------- short laptop screens ---------- */
+@media (min-width: 901px) and (max-height: 800px) {
+  .bt-land-copy { padding-top: 24px; padding-bottom: 12px; }
+  .bt-pitch { padding-top: 8px; }
+  .bt-logo { width: min(100%, 34vh); }
+  .bt-pitch > .bt-synopsis { margin-top: 8px; font-size: 22px; line-height: 1.22; }
+  .bt-land h2 { margin-top: 14px; font-size: clamp(34px, 5.8vh, 50px); }
+  .bt-pitch > p { margin-top: 8px; font-size: 25px; }
+  .bt-form { margin-top: 14px; }
+  .bt-row input, .bt-row button { height: 60px; }
+}
+
+/* ---------- narrow ---------- */
+@media (max-width: 1080px) {
+  .bt-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 64px; }
+}
+@media (max-width: 900px) {
+  .bt-land { --bar: 120px; display: block; padding-top: calc(80vw + var(--bar) - 62px); }
+  .bt-land .bt-top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; padding: 26px var(--gutter) 0; }
+  .bt-land .bt-top img { display: block; }
+  /* the art starts with a torn edge, not a straight cut */
+  .bt-land::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(var(--bar) - 2px); height: 32px; background: var(--rag-t, none) 60% 0 / 1000px 100% repeat-x; pointer-events: none; }
+  .bt-land-art { inset: 0 0 auto; height: 88vw; object-position: 92% 0; }
+  .bt-slab { display: none; }
+  .bt-edge { display: block; position: absolute; z-index: -1; left: 0; top: calc(88vw - 13vw); width: 100%; height: calc(13vw + 2px); }
+  .bt-land-copy { width: auto; padding: 0 var(--gutter) 48px; }
+  .bt-land-art { top: var(--bar); }
+  .bt-edge { margin-top: var(--bar); }
+  .bt-pitch { margin: 0; padding-top: 40px; }
+  .bt-logo { width: min(100%, 430px); }
+  .bt-form { max-width: none; }
+}
+@media (max-width: 680px) {
+  .bt-top, .bt-land .bt-top { padding-top: 20px; }
+  .bt-land { --bar: 90px; }
+  .bt-land::before { height: 28px; }
+  .bt-top img { width: 104px; }
+  .bt-crew { padding-block: 72px 88px; }
+  .bt-crew li { grid-template-columns: 1fr; }
+  .bt-crew li + li { margin-top: 34px; }
+  .bt-crew p { text-align: left; }
+}
+@media (max-width: 520px) {
+  .bt-tabs { gap: 22px; }
+  :is(.bt-land .bt-tabs a[aria-current="page"], .bt:has(.ca-hud) .bt-top .bt-tabs a)::after { width: 130px; height: 56px; }
+  :is(.bt-land .bt-tabs a[aria-current="page"], .bt:has(.ca-hud) .bt-top .bt-tabs a)::before { width: 130px; }
+  .bt-land .bt-tabs a:not([aria-current]) { margin-left: 14px; }
+  .bt-land .bt-tabs a:not([aria-current])::before { width: 4.25em; }
+  .bt-land .bt-tabs a:not([aria-current])::after { width: 3.5em; }
+  .bt-top img { width: 84px; }
+  .bt-roster { grid-template-columns: 1fr; }
+  .bt-row { flex-direction: column; gap: 10px; }
+  .bt-row input { flex: none; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-tabs a::after, .bt-tabs a::before { transition: none; animation: none !important; }
+  .bt-land .bt-tabs a:not([aria-current])::before, .bt-land .bt-tabs a:not([aria-current])::after { animation: none; }
+}
+
+/* ==================== credits A: gothic grunge ==================== */
+/* clean blackletter on plain black; the wear stays in the red walls and along the edges of the panels */
+.bt { --logo-red: linear-gradient(#ff1400 12%, #b50e00 92%); --red-wall: #c40500 var(--wall, none) 50% 50% / cover; }
+.ca-hud p, .ca-hud .bt-links, .ca-select p, .ca-info .bt-links { font-family: "Sofia Sans Condensed", "Arial Narrow", Arial, sans-serif; font-weight: 600; }
+.ca-hud .bt-links, .ca-info .bt-links { font-size: clamp(22px, 1.6vw, 27px); }
+.ca-ink { display: inline-block; font-style: normal; padding-bottom: .2em; margin-bottom: -.2em; }
+
+/* ---- crew ---- */
+.ca-hud { display: grid; grid-template-columns: 50vw minmax(0, 1fr); grid-template-rows: auto 1fr; margin-top: 22px; }
+.ca-duo { grid-column: 1; grid-row: 1 / 3; position: relative; }
+/* the art is trimmed a few pixels inside its torn border, so no edge of it can show past the black */
+.ca-paint { position: absolute; inset: 3px 3px 4px 0; overflow: hidden; background: var(--grain-wall, none) 0 0 / 320px, var(--red-wall); animation: bt-grain .8s step-end infinite; }
+.ca-duo img { position: absolute; left: -21%; top: 20%; width: 132%; height: 80%; max-width: none; object-fit: cover; object-position: 42% 0; }
+.ca-duo::after { content: ""; position: absolute; z-index: 1; right: 0; top: 0; bottom: 0; width: 8.5%; background: var(--rag, none) 0 0 / 100% 100%; transform: scaleX(-1); pointer-events: none; }
+.ca-duo::before { content: ""; position: absolute; z-index: 1; inset: 0; background: var(--rag-t, none) 60% 0 / 1000px 32px repeat-x, var(--rag-h, none) 30% 100% / 1000px 52px repeat-x; pointer-events: none; }
+.ca-boss, .ca-crew { grid-column: 2; position: relative; padding-right: var(--gutter); }
+.ca-boss { padding-top: 52px; padding-left: 4vw; padding-bottom: 30px; }
+.ca-crew { padding-left: 4vw; padding-bottom: 60px; }
+/* room for the paint, so it never touches the line above or below */
+.ca-crew li { position: relative; padding: max(46px, 3.3vw) 0 max(36px, 2.6vw); }
+.ca-crew li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: linear-gradient(90deg, #ff1600, #a60b00); clip-path: polygon(0 40%, 34% 12%, 71% 0, 100% 34%, 97.5% 52%, 99% 62%, 62% 78%, 27% 100%, .6% 74%); }
+.ca-slab-name { position: relative; width: max-content; max-width: 100%; white-space: nowrap; line-height: 1; }
+.ca-boss h1 { font-size: clamp(76px, 9.4vw, 170px); }
+.ca-boss h1 .ca-ink { background: var(--logo-red); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.ca-boss > p { margin-top: 12px; font-size: clamp(24px, 1.8vw, 30px); line-height: 1.3; text-wrap: balance; }
+.ca-crew h2 { font-size: clamp(38px, 3.75vw, 66px); letter-spacing: .01em; }
+.ca-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; margin-top: 8px; }
+.ca-boss .ca-row { margin-top: 22px; }
+.ca-hud .ca-tag { color: #ff3021; font-size: clamp(24px, 1.75vw, 29px); line-height: 1.2; }
+.ca-row .bt-links { gap: 0 26px; }
+
+/* hover: a brush stroke that bursts into blood, nineteen drawings at 24 a second. It is an animation, not a transition,
+   so it always starts on the first drawing and is gone the moment the pointer leaves: only one name can ever be painted */
+.ca-slab-name { isolation: isolate; }
+.ca-slab-name::before { content: ""; position: absolute; z-index: -1; left: -.78em; top: 50%; width: calc(100% + 3.1em); height: 2.44em; margin-top: -1.3em; background: var(--brush-long, none) 0 100% / 100% 1900% no-repeat; visibility: hidden; pointer-events: none; }
+.ca-short::before { left: -.6em; width: max(calc(100% + 2.7em), 6.2em); background-image: var(--brush-short, none); }
+.ca-boss .ca-slab-name::before { left: -.44em; width: calc(100% + 1.75em); height: 1.98em; margin-top: -1.06em; }
+.ca-row { position: relative; z-index: 1; }
+@keyframes ca-burst { from { background-position: 0 0; } to { background-position: 0 100%; } }
+:is(:is(.ca-crew li, .ca-boss):hover, .ca-hud:not(:has(:is(.ca-crew li, .ca-boss):hover)) :is(.ca-crew li, .ca-boss):has(:focus-visible)) .ca-slab-name::before { visibility: visible; animation: ca-burst .75s steps(18, end); }
+/* film grain over the body of the paint and no wider, so it can't reach the art beside or above it: the same flicker as the Credits button on the landing page */
+.ca-slab-name::after { content: ""; position: absolute; z-index: -1; left: -.34em; top: 50%; width: calc(100% + 1.3em); height: 1.3em; margin-top: -.66em; background: var(--grain, none) 0 0 / 128px; visibility: hidden; pointer-events: none; }
+:is(:is(.ca-crew li, .ca-boss):hover, .ca-hud:not(:has(:is(.ca-crew li, .ca-boss):hover)) :is(.ca-crew li, .ca-boss):has(:focus-visible)) .ca-slab-name::after { visibility: visible; animation: bt-grain .6667s step-end infinite; }
+.ca-boss .ca-slab-name::after { left: -.1em; width: calc(100% + .7em); height: 1.06em; margin-top: -.54em; }
+:is(:is(.ca-crew li, .ca-boss):hover, .ca-hud:not(:has(:is(.ca-crew li, .ca-boss):hover)) :is(.ca-crew li, .ca-boss):has(:focus-visible)) .ca-tag { color: var(--white); }
+:is(:is(.ca-crew li, .ca-boss):hover, .ca-hud:not(:has(:is(.ca-crew li, .ca-boss):hover)) :is(.ca-crew li, .ca-boss):has(:focus-visible)) h1 .ca-ink { background: none; -webkit-text-fill-color: var(--white); }
+
+/* ---- character select ---- */
+.ca-select { position: relative; color: var(--white); overflow: hidden; padding-bottom: 76px; }
+.ca-stage { position: relative; aspect-ratio: 1440 / 800; overflow: hidden; overflow: clip; }
+.ca-title { position: absolute; z-index: 4; left: var(--gutter); top: 4.4vw; }
+.ca-title h2 { font-size: clamp(60px, 6.8vw, 116px); line-height: .9; }
+.ca-title p { margin-top: 12px; font-size: clamp(24px, 1.9vw, 32px); }
+.ca-fighter[data-on="false"] { display: none; }
+/* every percentage inside .ca-show is measured on this box, so the line-up scales as one picture */
+.ca-show { position: absolute; right: 0; top: 0; width: 67%; height: 100%; }
+/* the red walls carry a soft grain, always behind the fighters and never over them */
+.ca-slab { position: absolute; inset: 0; overflow: hidden; background: var(--grain-wall, none) 0 0 / 320px, var(--red-wall); animation: bt-grain .8s step-end infinite; }
+.ca-p1 { clip-path: polygon(5% 0, 57% 0, 44% 100%, 0 100%, 0 50%); }
+.ca-p2 { clip-path: polygon(56.8% 0, 100% 0, 100% 100%, 43.8% 100%); }
+/* eroded black: the left edge, the crack between the panels, and the foot of the scene */
+.ca-scene::before { content: ""; position: absolute; z-index: 1; left: -1%; top: 0; width: 19%; height: 100%; background: var(--rag, none) 0 0 / 100% 100%; box-shadow: -200px 0 0 #000; transform: skewX(-4deg); }
+.ca-crack { position: absolute; z-index: 1; left: 46.9%; top: 0; width: 7%; height: 100%; background: var(--crack, none) 0 0 / 100% 100%; transform: skewX(-8.9deg); }
+.ca-show::after { content: ""; position: absolute; z-index: 3; left: -60px; right: -6px; bottom: 0; height: 10%; background: linear-gradient(#000, #000) 0 100% / 100% 9px no-repeat, var(--rag-h, none) 0 100% / 100% 100% no-repeat; pointer-events: none; }
+.ca-show::before { content: ""; position: absolute; z-index: 3; left: -60px; right: -6px; top: 0; height: 32px; background: var(--rag-t, none) 20% 0 / 1500px 100% repeat-x; pointer-events: none; }
+.ca-scene { position: absolute; inset: 0; clip-path: inset(3px 0 5px -300px); }
+.ca-show img { position: absolute; height: auto; max-width: none; }
+.ca-show .ca-front, .ca-show .ca-clear { z-index: 2; }
+.ca-info { position: absolute; z-index: 4; left: var(--gutter); bottom: 5vw; width: 29vw; }
+.ca-info > img { width: auto; height: 10.5vw; max-width: 100%; max-height: 190px; object-fit: contain; object-position: 0 100%; }
+.ca-info h3 { width: max-content; margin-top: 24px; font-size: clamp(42px, 4.2vw, 72px); line-height: 1; white-space: nowrap; }
+.ca-info .bt-links { position: relative; flex-direction: column; align-items: flex-start; }
+/* a second link hangs below, so every fighter's logo and name sit on the same line */
+@media (min-width: 901px) { .ca-info .bt-links a + a { position: absolute; left: 0; top: 100%; white-space: nowrap; } }
+.ca-info p { margin-top: 10px; color: #ff3021; font-size: clamp(24px, 1.8vw, 30px); }
+
+/* roster: square portraits */
+/* only the portraits and arrows catch clicks: the empty strip around them overlaps the links above */
+.ca-roster > * { pointer-events: auto; }
+.ca-roster { position: relative; z-index: 5; pointer-events: none; display: flex; justify-content: center; align-items: flex-end; gap: 20px; margin-top: -5.4vw; padding: 0 var(--gutter); }
+.ca-roster button { border: 0; padding: 0; background: none; color: var(--white); cursor: pointer; font: 400 36px/1 "Pirata One", "Old English Text MT", serif; }
+.ca-tile { position: relative; flex: 0 1 184px; min-width: 0; transition: transform .16s ease-out; }
+.ca-tile > span { display: block; aspect-ratio: 1; padding: 5px; background: #5a5555; }
+.ca-tile > span > span { display: block; height: 100%; overflow: hidden; background: #e4e0de; }
+.ca-tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--p, 50% 0); transform: scale(var(--z, 1)); transform-origin: var(--p, 50% 0); }
+.ca-tile b { display: block; margin-top: 14px; text-align: center; font-weight: 400; }
+.ca-tile:is(:hover, :focus-visible) > span { background: var(--grain, none) 0 0 / 128px, linear-gradient(var(--red), var(--red)); animation: bt-grain .6667s step-end infinite; }
+.ca-tile[aria-pressed="true"] { transform: translateY(-14px); }
+.ca-tile[aria-pressed="true"] > span { background: var(--white); }
+.ca-tile[aria-pressed="true"] > span > span { background: var(--grain-wall, none) 0 0 / 320px, var(--red-wall); animation: bt-grain .8s step-end infinite; }
+.ca-tile:is(:hover, :focus-visible, [aria-pressed="true"]) b { color: #ff2a18; }
+.ca-roster .ca-tile:focus-visible { outline: none; }
+.ca-tile:focus-visible b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.ca-roster .ca-step { flex: none; width: 46px; height: 84px; margin: 0 22px 88px; background: var(--red); transition: transform .16s ease-out; }
+.ca-roster .ca-prev { clip-path: polygon(100% 0, 62% 50%, 100% 100%, 0 50%); }
+.ca-roster .ca-next { clip-path: polygon(0 0, 100% 50%, 0 100%, 38% 50%); }
+.ca-roster .ca-step:is(:hover, :focus-visible) { background: var(--grain, none) 0 0 / 128px, linear-gradient(var(--red), var(--red)); animation: bt-grain .6667s step-end infinite; }
+.ca-roster .ca-prev:is(:hover, :focus-visible) { transform: translateX(-9px); }
+.ca-roster .ca-next:is(:hover, :focus-visible) { transform: translateX(9px); }
+@media (prefers-reduced-motion: no-preference) {
+  .ca-show .ca-front { animation: ca-in .24s ease-out; }
+}
+@keyframes ca-in { from { transform: translateX(4%); } }
+
+/* a link's red underline rises to fill the line behind it; the words never move */
+.bt-links a { position: relative; isolation: isolate; }
+.bt-links a::before { content: ""; position: absolute; z-index: -1; inset: 3px -9px 2px; background: var(--grain, none) 0 0 / 128px, var(--red-wall); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .16s ease-out; }
+.bt-links a:is(:hover, :focus-visible) { background: none; color: var(--white); text-decoration-color: transparent; }
+.bt-links a:is(:hover, :focus-visible)::before { transform: none; animation: bt-grain .6667s step-end infinite; }
+/* join button */
+.bt-row button:not(:disabled):hover { background: var(--grain, none) 0 0 / 128px, var(--logo-red); animation: bt-grain .6667s step-end infinite; color: var(--white); text-shadow: -2px 1px 0 #000; }
+
+@media (min-width: 901px) and (max-width: 1300px) {
+  .ca-info { bottom: 10.8vw; }
+  .ca-title { top: 3.4vw; }
+  .ca-info .bt-links a { min-height: 36px; }
+}
+@media (max-width: 900px) {
+  .ca-hud { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .ca-duo { grid-column: 1; grid-row: auto; aspect-ratio: 1 / 1.06; }
+  .ca-duo img { left: 0; top: 3%; width: 100%; height: auto; }
+  .ca-duo::after { display: none; }
+  .ca-paint { right: 0; }
+  .ca-duo::before { background-size: 700px 30px, 700px 76px; }
+  .ca-boss, .ca-crew { grid-column: 1; padding-left: var(--gutter); }
+  .ca-boss { padding-top: 14px; }
+  .ca-boss h1 { font-size: clamp(60px, 18.4vw, 150px); }
+  .ca-crew h2 { font-size: clamp(29px, 8.1vw, 66px); }
+  .ca-crew li { padding: max(36px, 6.4vw) 0 max(30px, 5vw); }
+  .ca-stage { aspect-ratio: auto; }
+  .ca-title { position: static; padding: 30px var(--gutter) 26px; }
+  .ca-show { position: relative; width: 100%; height: auto; aspect-ratio: 965 / 800; }
+  .ca-info { position: static; width: auto; min-height: 336px; padding: 20px var(--gutter) 0; }
+  .ca-info > img { height: 92px; }
+  .ca-roster { gap: 10px; margin-top: 44px; padding: 0 14px; }
+  .ca-roster .ca-step { display: none; }
+  .ca-tile { flex: 1 1 0; }
+  .ca-roster button { font-size: clamp(25px, 6vw, 34px); }
+  .ca-tile > span { padding: 4px; }
+}
+.ca-select .ca-soon { margin-top: 30px; font-size: 20px; line-height: 1.2; color: #9a9a9a; text-align: center; }
+/* ---- the page at its smaller scale: same layout, about three quarters the size ---- */
+@media (min-width: 901px) {
+  .ca-hud { grid-template-columns: 44vw minmax(0, 1fr); margin-top: 16px; }
+  .ca-hud .bt-links, .ca-info .bt-links { font-size: clamp(19px, 1.3vw, 23px); }
+  .ca-hud .bt-links a, .ca-info .bt-links a { min-height: 36px; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .ca-boss { padding-top: 34px; padding-bottom: 24px; }
+  .ca-boss h1 { font-size: clamp(62px, 7vw, 128px); }
+  .ca-boss .ca-row { margin-top: 14px; }
+  .ca-boss > p { margin-top: 6px; font-size: clamp(20px, 1.4vw, 25px); }
+  .ca-hud .ca-tag { font-size: clamp(20px, 1.38vw, 24px); }
+  .ca-row { gap: 0 22px; margin-top: 4px; }
+  .ca-crew { padding-bottom: 34px; }
+  .ca-crew li { padding: max(35px, 2.5vw) 0 max(22px, 1.6vw); }
+  .ca-crew li::before { height: 5px; }
+  .ca-crew h2 { font-size: clamp(31px, 2.8vw, 51px); }
+  .ca-select { padding-bottom: 48px; }
+  .ca-stage { aspect-ratio: 1440 / 680; }
+  .ca-show { width: 57%; }
+  .ca-title { top: 3.4vw; }
+  .ca-title h2 { font-size: clamp(48px, 5.2vw, 92px); }
+  .ca-title p { margin-top: 8px; font-size: clamp(20px, 1.45vw, 26px); }
+  .ca-info { bottom: 5vw; width: 30vw; }
+  .ca-info > img { height: 8.4vw; max-height: 156px; max-width: 24vw; }
+  .ca-info h3 { margin-top: 18px; font-size: clamp(34px, 3.2vw, 58px); }
+  .ca-info p { margin-top: 6px; font-size: clamp(20px, 1.38vw, 25px); }
+  .ca-roster { gap: 16px; margin-top: -4.6vw; }
+  .ca-roster button { font-size: 30px; }
+  .ca-tile { flex-basis: 146px; }
+  .ca-tile > span { padding: 4px; }
+  .ca-tile b { margin-top: 11px; }
+  .ca-tile[aria-pressed="true"] { transform: translateY(-11px); }
+  .ca-roster .ca-step { width: 37px; height: 68px; margin: 0 16px 73px; }
+}
+@media (min-width: 901px) and (max-width: 1300px) {
+  .ca-info { bottom: 9.6vw; }
+  .ca-title { top: 2.6vw; }
+}
+@media (max-width: 900px) {
+  .ca-hud { margin-top: 14px; }
+  .ca-hud .bt-links, .ca-info .bt-links { font-size: 20px; }
+  .ca-duo { aspect-ratio: 1 / .9; }
+  .ca-duo img { top: 5%; }
+  .ca-boss { padding-top: clamp(16px, 4vw, 34px); padding-bottom: 20px; }
+  .ca-boss h1 { font-size: clamp(52px, 15vw, 96px); }
+  .ca-boss .ca-row { margin-top: 10px; }
+  .ca-boss > p { margin-top: 4px; font-size: 20px; }
+  .ca-hud .ca-tag { font-size: 20px; }
+  .ca-row { gap: 0 20px; margin-top: 2px; }
+  .ca-row .bt-links { gap: 0 14px; }
+  .ca-crew { padding-bottom: 36px; }
+  .ca-crew li { padding: clamp(27px, 5vw, 34px) 0 clamp(16px, 3vw, 22px); }
+  .ca-crew li::before { height: 5px; }
+  .ca-crew h2 { font-size: clamp(25px, 6.7vw, 38px); }
+  .ca-select { padding-bottom: 44px; }
+  .ca-title { padding: 18px var(--gutter) 18px; }
+  .ca-title h2 { font-size: clamp(46px, 11vw, 64px); }
+  .ca-title p { margin-top: 6px; font-size: 20px; }
+  .ca-info { min-height: 262px; padding-top: 14px; }
+  .ca-info > img { height: 70px; }
+  .ca-info h3 { margin-top: 14px; font-size: 36px; }
+  .ca-info p { margin-top: 4px; font-size: 20px; }
+  .ca-roster { margin-top: 26px; }
+  .ca-roster button { font-size: clamp(21px, 5vw, 30px); }
+  .ca-tile > span { padding: 3px; }
+  .ca-tile b { margin-top: 9px; }
+  .ca-tile[aria-pressed="true"] { transform: translateY(-8px); }
+}
+@media (min-width: 600px) and (max-width: 900px) { .ca-duo { aspect-ratio: 1 / .72; } }
+@media (prefers-reduced-motion: reduce) {
+  .ca-paint, .ca-slab, .ca-tile > span > span, .ca-slab-name::before, .ca-slab-name::after, .bt-links a::before, .ca-tile > span, .ca-roster .ca-step, .bt-row button { animation: none !important; }
+  .ca-tile, .ca-roster .ca-step, .bt-links a::before { transition: none; }
+}

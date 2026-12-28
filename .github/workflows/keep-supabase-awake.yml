@@ -1,0 +1,33 @@
+name: Keep Supabase awake
+
+on:
+  schedule:
+    # Three times a day, UTC.
+    - cron: "17 3,11,19 * * *"
+  # Adds a "Run workflow" button in the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # only for the last step
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the site's settings and the script
+        run: |
+          gh auth setup-git
+          git clone --quiet --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" site
+
+      - name: Ask the database for something tiny
+        run: node site/scripts/keep-awake.mjs
+
+      # GitHub switches off scheduled jobs in public repositories after 60 quiet days.
+      # Switching this one on again each time restarts that count.
+      - name: Keep this schedule switched on
+        if: always()
+        run: gh workflow enable keep-supabase-awake.yml --repo "$GITHUB_REPOSITORY"

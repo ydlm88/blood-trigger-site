@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ydlm88.github.io/blood-trigger/sitemap.xml
