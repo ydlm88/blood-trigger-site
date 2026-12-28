@@ -1,4 +1,18 @@
 (() => {
+  // ---------- menu on small screens ----------
+  const bar = document.querySelector(".bt-top");
+  const menu = document.querySelector(".bt-menu");
+  if (bar && menu) {
+    const open = (yes) => { bar.dataset.open = String(yes); menu.setAttribute("aria-expanded", String(yes)); };
+    const isOpen = () => bar.dataset.open === "true";
+    menu.addEventListener("click", () => open(!isOpen()));
+    // a tap anywhere else, or Escape, closes it
+    document.addEventListener("click", (e) => { if (isOpen() && !bar.contains(e.target)) open(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { open(false); menu.focus(); } });
+    // coming back with the browser's Back button starts closed
+    addEventListener("pageshow", () => open(false));
+  }
+
   // ---------- character select ----------
   const fighters = [...document.querySelectorAll(".ca-fighter")];
   const picks = [...document.querySelectorAll("[data-pick]")];

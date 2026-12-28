@@ -66,9 +66,10 @@ input { color-scheme: light; }
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
 <script>(f=>{f();addEventListener("hashchange",f)})(()=>location.hash==="#credits"&&location.replace("credits.html"))</script>
-<link rel="prefetch" href="credits.html">
+<link rel="prefetch" href="character-select.html">
 <script src="js/config.js" defer></script>
 <script src="js/site.js" defer></script>
+<noscript><style>@media (max-width: 900px) { .bt .bt-top { flex-wrap: wrap; } .bt .bt-tabs { display: flex; position: static; } .bt .bt-menu { display: none; } }</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "url": "https://ydlm88.github.io/blood-trigger-site/", "image": "https://ydlm88.github.io/blood-trigger-site/assets/share.jpg", "name": "Blood Trigger", "description": "A Hand-Drawn 1v1 2D Fighting Game where fighters duke it out by burning their own blood. Gamble your own health bar; risk it all for a decisive victory or watch your gameplan blow up in your face.", "genre": "Fighting game", "playMode": "MultiPlayer", "creativeWorkStatus": "In development"}, {"@type": "WebSite", "name": "Blood Trigger", "creator": {"@type": "Person", "name": "Yoshua Don Lee Milner", "alternateName": ["Yoshua Milner", "ydlm88"], "jobTitle": "Web designer, web developer", "sameAs": ["https://www.linkedin.com/in/yoshua-milner-527885381/", "https://www.instagram.com/josh.lee.m"]}}]}</script>
 </head>
 <body>
@@ -78,12 +79,14 @@ input { color-scheme: light; }
 <img class="bt-slab" src="assets/slab.svg" alt="">
 <img class="bt-edge" src="assets/edge.svg" alt="">
 <div class="bt-land-copy">
-<header class="bt-top">
-<nav class="bt-tabs" aria-label="Pages">
+<header class="bt-top" data-open="false">
+<img src="assets/logo.png" width="695" height="373" alt="Blood Trigger">
+<nav class="bt-tabs" id="tabs" aria-label="Pages">
 <a href="index.html" aria-current="page">Waitlist</a>
+<a class="bt-cta" href="character-select.html">Character Select</a>
 <a href="credits.html">Credits</a>
 </nav>
-<img src="assets/logo.png" width="695" height="373" alt="">
+<button class="bt-menu" type="button" aria-controls="tabs" aria-expanded="false"><span class="bt-shut">Menu</span><span class="bt-open">Close</span><b aria-hidden="true"><i></i><i></i><i></i></b></button>
 </header>
 <div class="bt-pitch">
 <h1><img class="bt-logo" src="assets/logo.png" width="695" height="373" alt="Blood Trigger"></h1>
