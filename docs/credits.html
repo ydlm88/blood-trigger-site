@@ -17,8 +17,59 @@
 <meta property="og:image:alt" content="Blood Trigger key art">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<!-- first visit: the page waits on black until its fonts and first pictures are in (2 seconds at most), then fades in whole -->
+<style>
+html { background: #000; }
+input { color-scheme: light; }
+.wait body, img.late { opacity: 0 !important; }
+@media (prefers-reduced-motion: no-preference) { .fade body, img.soft { transition: opacity .35s ease-out; } }
+</style>
+<script>
+(function (d, h) {
+  var start = Date.now(), open = false;
+  h.classList.add("wait");
+  function done(i) { return i.complete ? null : new Promise(function (ok) { i.addEventListener("load", ok); i.addEventListener("error", ok); }); }
+  function shown() { return [].filter.call(d.images, function (i) { var r = i.getBoundingClientRect(); return i.offsetParent && r.top < innerHeight && r.bottom > 0; }); }
+  function go() {
+    if (open) return;
+    open = true;
+    if (Date.now() - start > 150) h.classList.add("fade");
+    shown().forEach(function (i) {
+      if (i.complete) return;
+      i.classList.add("late");
+      done(i).then(function () { i.classList.add("soft"); i.classList.remove("late"); });
+    });
+    h.classList.remove("wait");
+  }
+  setTimeout(go, 2000);
+  d.addEventListener("DOMContentLoaded", function () {
+    try {
+      var need = shown().map(done);
+      d.querySelectorAll('link[rel="preload"][as="image"]').forEach(function (l) {
+        if (l.media && !matchMedia(l.media).matches) return;
+        var i = new Image(); i.src = l.href; need.push(done(i));
+      });
+      if (d.fonts) need.push(d.fonts.load('1em "Pirata One"'), d.fonts.load('600 1em "Sofia Sans Condensed"'));
+      Promise.all(need).then(go, go);
+    } catch (e) { go(); }
+  });
+  /* once everything else is in, fetch the other fighters so switching is instant */
+  addEventListener("load", function () { d.querySelectorAll(".ca-fighter img").forEach(function (i) { i.loading = "eager"; }); });
+})(document, document.documentElement);
+</script>
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="preload" href="fonts/pirata-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/rag.webp" as="image">
+<link rel="preload" href="assets/rag-t.webp" as="image">
+<link rel="preload" href="assets/rag-h.webp" as="image">
+<link rel="preload" href="assets/crack.webp" as="image">
+<link rel="preload" href="assets/wall.webp" as="image">
+<link rel="preload" href="assets/name-nia.webp" as="image">
+<link rel="preload" href="assets/nia-front.webp" as="image">
+<link rel="preload" href="assets/nia-crouch.webp" as="image">
+<link rel="preload" href="assets/drip.webp" as="image">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
 <script src="js/site.js" defer></script>
@@ -37,8 +88,8 @@
 <div class="ca-stage">
 <div class="ca-title"><h2><em class="ca-ink">Voice cast</em></h2><p>Choose your fighter</p></div>
 <div class="ca-fighter" data-on="true">
-<div class="ca-show"><div class="ca-scene"><div class="ca-slab ca-p1"><img loading="lazy" style="left: -31%; top: -5%; width: 88%" src="assets/nia-crouch.webp" alt="Nia crouched low, smirking over her shoulder"></div><div class="ca-slab ca-p2"></div><div class="ca-crack"></div><img loading="lazy" class="ca-front" style="left: 41%; top: 4%; width: 60%" src="assets/nia-front.webp" alt="Nia full-body design, facing front"></div></div>
-<div class="ca-info"><img loading="lazy" src="assets/name-nia.webp" alt="Nia"><h3><em class="ca-ink">Zyra Bisquera</em></h3><p>Voice of Nia</p><div class="bt-links"><a target="_blank" rel="noopener" href="https://zyrabisqueravo.carrd.co/">zyrabisqueravo.carrd.co</a></div></div>
+<div class="ca-show"><div class="ca-scene"><div class="ca-slab ca-p1"><img style="left: -31%; top: -5%; width: 88%" src="assets/nia-crouch.webp" alt="Nia crouched low, smirking over her shoulder"></div><div class="ca-slab ca-p2"></div><div class="ca-crack"></div><img class="ca-front" style="left: 41%; top: 4%; width: 60%" src="assets/nia-front.webp" alt="Nia full-body design, facing front"></div></div>
+<div class="ca-info"><img src="assets/name-nia.webp" alt="Nia"><h3><em class="ca-ink">Zyra Bisquera</em></h3><p>Voice of Nia</p><div class="bt-links"><a target="_blank" rel="noopener" href="https://zyrabisqueravo.carrd.co/">zyrabisqueravo.carrd.co</a></div></div>
 </div>
 <div class="ca-fighter" data-on="false">
 <div class="ca-show"><div class="ca-scene"><div class="ca-slab ca-p1"><img loading="lazy" class="ca-clear" style="left: 11%; top: 5%; width: 36%" src="assets/garrow-full.webp" alt="Garrow full-body design"></div><div class="ca-slab ca-p2"></div><div class="ca-crack"></div><img loading="lazy" class="ca-front" style="left: 38%; top: 3%; width: 71%" src="assets/garrow-key.webp" alt="Garrow striding forward, coat flying, red sparks bursting from his arm"></div></div>
@@ -55,10 +106,10 @@
 </div>
 <div class="ca-roster" role="group" aria-label="Choose your fighter">
 <button class="ca-step ca-prev" type="button" aria-label="Previous fighter" data-step="-1"></button>
-<button class="ca-tile" type="button" aria-pressed="true" data-pick="0" style="--p: 50% 4%"><span><span><img loading="lazy" src="assets/nia.webp" alt=""></span></span><b><em class="ca-ink">Nia</em></b></button>
-<button class="ca-tile" type="button" aria-pressed="false" data-pick="1" style="--p: 62% 14%; --z: 1.12"><span><span><img loading="lazy" src="assets/garrow.webp" alt=""></span></span><b><em class="ca-ink">Garrow</em></b></button>
-<button class="ca-tile" type="button" aria-pressed="false" data-pick="2" style="--p: 45% 20%; --z: 1.06"><span><span><img loading="lazy" src="assets/corin-face.webp" alt=""></span></span><b><em class="ca-ink">Corin</em></b></button>
-<button class="ca-tile" type="button" aria-pressed="false" data-pick="3" style="--p: 50% 0"><span><span><img loading="lazy" src="assets/valleria-sticker.webp" alt=""></span></span><b><em class="ca-ink">Valleria</em></b></button>
+<button class="ca-tile" type="button" aria-pressed="true" data-pick="0" style="--p: 50% 4%"><span><span><img src="assets/nia.webp" alt=""></span></span><b><em class="ca-ink">Nia</em></b></button>
+<button class="ca-tile" type="button" aria-pressed="false" data-pick="1" style="--p: 62% 14%; --z: 1.12"><span><span><img src="assets/garrow.webp" alt=""></span></span><b><em class="ca-ink">Garrow</em></b></button>
+<button class="ca-tile" type="button" aria-pressed="false" data-pick="2" style="--p: 45% 20%; --z: 1.06"><span><span><img src="assets/corin-face.webp" alt=""></span></span><b><em class="ca-ink">Corin</em></b></button>
+<button class="ca-tile" type="button" aria-pressed="false" data-pick="3" style="--p: 50% 0"><span><span><img src="assets/valleria-sticker.webp" alt=""></span></span><b><em class="ca-ink">Valleria</em></b></button>
 <button class="ca-step ca-next" type="button" aria-label="Next fighter" data-step="1"></button>
 </div>
 <p class="ca-soon">More fighters coming soon</p>

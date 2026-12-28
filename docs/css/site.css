@@ -49,7 +49,8 @@
 /* ---------- landing ---------- */
 .bt-land { position: relative; min-height: 100vh; min-height: 100svh; display: flex; overflow: hidden; isolation: isolate; }
 .bt-land-art { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; }
-.bt-slab { position: absolute; z-index: -1; left: 0; top: 0; width: 57%; height: 100%; }
+/* the torn black panel is drawn here as well as in its image, so the art behind the words never shows while files load */
+.bt-slab { position: absolute; z-index: -1; left: 0; top: 0; width: 57%; height: 100%; background: #000; clip-path: polygon(0% 0%, 90.5% 0%, 89.2% 3.2%, 98.6% 0.7%, 88.1% 5.8%, 88.9% 10.1%, 93.2% 8.8%, 88.3% 11.5%, 88% 14.3%, 93.7% 12.3%, 86.7% 16.4%, 86.8% 17.7%, 90.3% 16.7%, 86.7% 18.7%, 87.4% 20.4%, 91.1% 19.7%, 86.9% 21.2%, 87% 23.5%, 91.7% 22.3%, 86.1% 24.9%, 86.4% 26.7%, 90.4% 25.6%, 84.4% 27.8%, 86% 32%, 94.6% 29.4%, 84.7% 34.7%, 84.4% 38.2%, 92.2% 35.6%, 82.8% 40.9%, 83.9% 44.5%, 90.6% 41.9%, 82.2% 47.2%, 81.8% 50.4%, 87.5% 49.6%, 81.8% 51.3%, 82.7% 55.2%, 93% 52.4%, 81.3% 58%, 80.6% 59.5%, 84.2% 58.8%, 80.3% 60.3%, 80.4% 63.9%, 85.6% 61.4%, 78.8% 66.6%, 79.8% 70.4%, 84.7% 69.4%, 78.6% 71.4%, 79% 72.9%, 84.1% 72%, 78.5% 73.9%, 78.4% 75.8%, 82.9% 74.6%, 78% 77.2%, 77.5% 78.8%, 82.3% 78.1%, 78.1% 79.5%, 77.9% 83.4%, 84.6% 80.8%, 77.1% 86.2%, 76.9% 90.6%, 79.9% 89.3%, 74.7% 92%, 76.4% 94.3%, 80.6% 93.1%, 75.1% 95.5%, 74.7% 99%, 85.4% 96.4%, 73.5% 101.6%, 74.5% 100%, 0% 100%); }
 .bt-edge { display: none; }
 .bt-land-copy { width: 47%; min-width: 0; padding: 26px 0 40px var(--gutter); display: flex; flex-direction: column; }
 .bt-pitch { margin: auto 0; padding-top: 24px; }
@@ -172,7 +173,7 @@
   .bt-land::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(var(--bar) - 2px); height: 32px; background: var(--rag-t, none) 60% 0 / 1000px 100% repeat-x; pointer-events: none; }
   .bt-land-art { inset: 0 0 auto; height: 88vw; object-position: 92% 0; }
   .bt-slab { display: none; }
-  .bt-edge { display: block; position: absolute; z-index: -1; left: 0; top: calc(88vw - 13vw); width: 100%; height: calc(13vw + 2px); }
+  .bt-edge { display: block; position: absolute; z-index: -1; left: 0; top: calc(88vw - 13vw); width: 100%; height: calc(13vw + 2px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='130' viewBox='0 0 1440 130' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0 130L0 88L0 89L20 77L26 82L12 86L13 82L34 68L39 71L26 78L36 99L80 72L87 78L63 91L65 84L78 72L83 74L73 80L77 93L100 75L106 81L91 88L97 97L129 77L136 81L117 91L120 88L126 84L134 88L124 87L128 98L159 72L165 80L147 90L153 85L174 72L177 76L166 81L178 82L215 52L218 59L201 73L203 95L251 54L255 60L233 83L233 99L242 93L249 97L239 97L243 93L258 83L261 91L252 90L253 86L274 70L277 72L266 81L273 89L290 76L299 81L283 85L289 98L327 66L335 70L312 89L315 99L382 43L390 49L356 82L372 85L377 81L385 85L375 84L378 94L420 59L423 62L404 84L418 98L474 53L478 55L453 85L459 87L464 83L471 86L462 86L463 94L545 36L552 39L514 77L510 99L537 81L540 87L527 94L534 82L592 45L598 52L570 71L602 98L675 50L680 56L648 84L688 97L747 58L753 64L725 85L736 93L788 47L797 55L768 79L791 89L813 73L821 76L805 84L814 85L832 71L839 76L825 81L832 86L917 9L924 13L884 63L888 98L1004 11L1009 17L960 72L968 98L994 81L999 86L984 93L988 97L1005 86L1013 93L999 94L1001 84L1014 74L1019 79L1009 81L1013 89L1040 72L1044 74L1030 84L1044 86L1065 71L1073 73L1057 82L1058 85L1063 81L1067 84L1061 84L1063 96L1083 82L1091 89L1075 92L1077 89L1083 83L1091 86L1081 88L1082 92L1102 77L1109 82L1094 88L1104 94L1217 22L1221 27L1174 73L1216 98L1326 18L1334 25L1284 74L1312 96L1360 64L1367 70L1342 87L1346 91L1437 33L1440 37L1402 74L1440 130ZM1232 36l12 -9l4 4l-11 9zM792 58l33 -24l2 2l-30 25zM1165 21l50 -36l3 3l-45 37zM482 59l15 -11l3 3l-14 11zM744 56l52 -37l5 5l-47 38zM1362 44l57 -41l2 2l-52 42zM319 45l23 -17l5 5l-21 17zM920 45l52 -37l4 4l-47 38zM449 38l52 -37l6 6l-47 38zM300 62l58 -42l4 4l-53 43zM825 28l36 -26l4 4l-32 27zM872 19l58 -42l4 4l-53 43zM577 60l37 -27l4 4l-34 28zM995 21l36 -26l4 4l-32 27zM1378 66l22 -16l4 4l-20 16z'/%3E%3Cpath fill='%23000' d='M1340 104L1400 84L1440 92V130H1340Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
   .bt-land-copy { width: auto; padding: 0 var(--gutter) 48px; }
   .bt-land-art { top: var(--bar); }
   .bt-edge { margin-top: var(--bar); }
@@ -437,25 +438,37 @@
 .ca-first ~ .ca-hud .ca-duo { margin-top: 20px; }
 @media (max-width: 900px) { .ca-first { padding-top: 14px; } }
 @media (min-width: 901px) {
-  /* --a is the art: always whole inside the window. --h is the column beside it, under the tabs.
-     On a short window the art rises (--up) into the empty space beside the tabs instead of shrinking,
-     and the small logo steps to the left of it. On a tall window --up is 0 and the logo sits above the art. */
-  .bt:has(.ca-first), .ca-first { --h: min(47.2vw, max(420px, 100svh - 116px)); --a: min(47.2vw, max(300px, 100svh - 12px)); --w: calc(var(--a) * 1.2076); --up: max(0px, var(--a) + 116px - 100svh); }
-  .ca-first, .ca-first .ca-stage { overflow: visible; overflow-x: clip; }
-  .ca-first .ca-show { top: calc(var(--up) * -1); height: var(--a); }
-  .bt:has(.ca-first) .bt-top { position: relative; z-index: 6; pointer-events: none; }
-  .bt:has(.ca-first) .bt-top a { pointer-events: auto; }
-  .bt:has(.ca-first) .bt-top img { width: min(150px, max(100vw - var(--w) - 380px, 100px)); transform: translateX(calc(min(var(--up) * 999, var(--w) - var(--gutter) + 28px) * -1)); }
+  /* the tabs keep a row of their own with the art under it. That row (--row is its scale) shrinks with the window's
+     height, the way the whole page looks on a big monitor, and the art takes everything that is left, uncropped */
+  .bt { --row: 1; --nav: calc(107px * var(--row)); }
+  .bt-top { zoom: var(--row); }
+  .bt:has(.ca-first) .bt-top { padding: 26px calc(var(--gutter) / var(--row)) 0; }
+  .bt:has(.ca-first), .ca-first { --h: min(47.2vw, max(400px, 100svh - var(--nav) - 9px)); }
+  /* everything in the column is sized from the art's height (--h) and the room beside it (--c), with a smallest size
+     for reading but no largest, so it fills its side on any screen */
+  .ca-first { --t: min(max(80px, var(--h) * .2), var(--c) / 5.4); --b: clamp(8px, var(--h) * .09 - 34px, 64px); --soon: max(17px, var(--h) * .025); --r: calc(var(--b) + var(--soon) * 1.2 + max(12px, var(--h) * .03)); }
+  .ca-first .ca-title h2 { font-size: max(42px, var(--h) * .135 - 18px); }
+  .ca-first .ca-title p { font-size: max(18px, var(--h) * .031); }
+  .ca-first .ca-info > img { height: calc(var(--h) * .243 - 37px); max-height: none; max-width: 100%; }
+  .ca-first .ca-info h3 { font-size: max(30px, var(--h) * .085 - 8px); }
+  .ca-first .ca-info .bt-links { font-size: min(max(18px, var(--h) * .027), var(--c) * .054); gap: 0 .8em; }
+  .ca-first .ca-info .bt-links a { min-height: max(30px, var(--h) * .045); text-decoration-thickness: max(2px, .1em); }
+  .ca-first .ca-roster { gap: max(8px, var(--t) * .18); }
+  .ca-first .ca-roster button { font-size: max(21px, var(--t) * .23); }
+  .ca-first .ca-tile b { margin-top: max(6px, var(--t) * .07); }
+  .ca-first .ca-tile > span { padding: max(4px, var(--t) * .035); }
+  .ca-first .ca-roster .ca-step { margin-bottom: calc(var(--t) * .285 + max(27px, var(--t) * .3)); }
+  .ca-first .ca-soon { font-size: var(--soon); }
 }
-/* narrower windows have no room for the logo between the tabs and the art, so there the art stays under it */
-@media (min-width: 901px) and (max-width: 1180px) {
-  .bt:has(.ca-first), .ca-first { --a: min(47.2vw, max(300px, 100svh - 116px)); }
-  .bt:has(.ca-first) .bt-top img { width: 150px; transform: none; }
-}
+@media (min-width: 901px) and (max-height: 1040px) { .bt { --row: .92; } }
+@media (min-width: 901px) and (max-height: 880px) { .bt { --row: .82; } }
+@media (min-width: 901px) and (max-height: 760px) { .bt { --row: .74; } }
+@media (min-width: 901px) and (max-height: 660px) { .bt { --row: .67; } }
+@media (min-width: 901px) and (max-height: 580px) { .bt { --row: .62; } }
 @media (min-width: 901px) {
   .ca-first ~ .ca-hud { margin-top: clamp(28px, 3.4vw, 56px); grid-template-rows: auto auto 1fr; }
   .ca-first ~ .ca-hud .ca-duo { grid-row: 1 / 4; margin-top: 0; }
-  .ca-hud > .ca-heading { grid-column: 2; padding: clamp(22px, 2.4vw, 40px) var(--gutter) 0 4vw; font-size: clamp(42px, min(4.72vw, 10svh - 11.6px), 92px); }
+  .ca-hud > .ca-heading { grid-column: 2; padding: clamp(22px, 2.4vw, 40px) var(--gutter) 0 4vw; font-size: max(42px, var(--h) * .135 - 18px); }
   .ca-first ~ .ca-hud .ca-boss { padding-top: clamp(22px, 2.2vw, 36px); }
 }
 /* ---- end voice cast first ---- */
