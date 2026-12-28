@@ -161,6 +161,12 @@
   .bt-small { font-size: 18px; line-height: 1.2; }
 }
 
+/* ---------- very large windows (1440p, 4K): the logo and synopsis grow into the space above them ---------- */
+@media (min-width: 2000px) and (min-height: 1100px) {
+  .bt-logo { width: min(100%, 30vw, 58svh); margin-left: 0; transform: translateX(-3%); }
+  .bt-pitch > .bt-synopsis { max-width: 23.5em; font-size: min(1.5vw, 3svh) !important; }
+}
+
 /* ---------- narrow ---------- */
 @media (max-width: 1080px) {
   .bt-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 64px; }
