@@ -437,11 +437,22 @@
 .ca-first ~ .ca-hud .ca-duo { margin-top: 20px; }
 @media (max-width: 900px) { .ca-first { padding-top: 14px; } }
 @media (min-width: 901px) {
-  /* --a is the art: full size, never narrowed for the tabs above it. --h is the column beside it, which does leave room
-     for the tabs, so the portraits are on screen as the page opens */
-  .ca-first { --a: min(47.2vw, max(440px, 100svh - 12px)); --h: min(47.2vw, max(420px, 100svh - 116px)); --w: calc(var(--a) * 1.2076);
-    --b: calc(clamp(8px, var(--h) * .09 - 34px, 44px) + var(--a) - var(--h)); }
-  .ca-first .ca-stage { height: var(--a); }
+  /* --a is the art: always whole inside the window. --h is the column beside it, under the tabs.
+     On a short window the art rises (--up) into the empty space beside the tabs instead of shrinking,
+     and the small logo steps to the left of it. On a tall window --up is 0 and the logo sits above the art. */
+  .bt:has(.ca-first), .ca-first { --h: min(47.2vw, max(420px, 100svh - 116px)); --a: min(47.2vw, max(300px, 100svh - 12px)); --w: calc(var(--a) * 1.2076); --up: max(0px, var(--a) + 116px - 100svh); }
+  .ca-first, .ca-first .ca-stage { overflow: visible; overflow-x: clip; }
+  .ca-first .ca-show { top: calc(var(--up) * -1); height: var(--a); }
+  .bt:has(.ca-first) .bt-top { position: relative; z-index: 6; pointer-events: none; }
+  .bt:has(.ca-first) .bt-top a { pointer-events: auto; }
+  .bt:has(.ca-first) .bt-top img { width: min(150px, max(100vw - var(--w) - 380px, 100px)); transform: translateX(calc(min(var(--up) * 999, var(--w) - var(--gutter) + 28px) * -1)); }
+}
+/* narrower windows have no room for the logo between the tabs and the art, so there the art stays under it */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .bt:has(.ca-first), .ca-first { --a: min(47.2vw, max(300px, 100svh - 116px)); }
+  .bt:has(.ca-first) .bt-top img { width: 150px; transform: none; }
+}
+@media (min-width: 901px) {
   .ca-first ~ .ca-hud { margin-top: clamp(28px, 3.4vw, 56px); grid-template-rows: auto auto 1fr; }
   .ca-first ~ .ca-hud .ca-duo { grid-row: 1 / 4; margin-top: 0; }
   .ca-hud > .ca-heading { grid-column: 2; padding: clamp(22px, 2.4vw, 40px) var(--gutter) 0 4vw; font-size: clamp(42px, min(4.72vw, 10svh - 11.6px), 92px); }
